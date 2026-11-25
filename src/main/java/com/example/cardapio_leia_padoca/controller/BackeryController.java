@@ -2,12 +2,19 @@ package com.example.cardapio_leia_padoca.controller;
 
 import com.example.cardapio_leia_padoca.backery.Backery;
 import com.example.cardapio_leia_padoca.backery.BackeryRepository;
+import com.example.cardapio_leia_padoca.backery.BackeryRequestDTO;
+import com.example.cardapio_leia_padoca.backery.BackeryResponseDTO;
+
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+
 
 @RestController 
 /* Defini o endpoint para o controlador de padaria */
@@ -37,15 +44,34 @@ public class BackeryController {
  **/ 
  
     @Autowired  
-    private BackeryRepository repository;     
+    private BackeryRepository repository;  
     
+    @CrossOrigin(origins = "*", allowedHeaders = "*") /* Permite que o frontend acesse o backend */    
+    /* Metodo para publicar os itens no cardápio da padaria */
+    @PostMapping
+    /** @PostMapping --> Anotação do Spring (Spring Web / Spring MVC) que mapeia requisições HTTP do tipo POST para um método de um controller.  
+    /* O POST normalmente é usado para criar recursos, enviando dados no corpo da requisição (por exemplo, um JSON).*/
+    public void saveBackery(@RequestBody BackeryRequestDTO data){
+        /* @RequestBody --> Anotação do Spring que mapeia o corpo da requisição HTTP para um parâmetro do método. */
+        /* BackeryRequestDTO --> Classe Record que representa os dados da requisição para criar um novo item de padaria. */
+        Backery backeryData = new Backery(data);
+        /* data --> Dados da requisição para criar um novo item de padaria */
+        repository.save(backeryData);
+        return;
+    }
     
+    @CrossOrigin(origins = "*", allowedHeaders = "*") /* Permite que o frontend acesse o backend */
     /* Esse metodo é chamado quando o endpoint /backery é acessado */
     @GetMapping 
-    public List<Backery> getAll() {
+    /* FoodResponseDTO --> Classe Record que representa a resposta da API para o cliente. */  
+    /* DTO --> Data Transfer Object */
+    public List<BackeryResponseDTO> getAll() {
 
         /* Lista da padaria */
-        List<Backery> backeriesList = repository.findAll(); /* Busca todas os itens no banco de dados */
+        /* List<Backery> backeriesList = repository.findAll() --> Busca todas os itens no banco de dados */
+        /* .stream() --> Converte a lista de objetos Backery para uma lista de objetos BackeryResponseDTO */
+        /* .map(BackeryResponseDTO::new) --> Converte cada objeto Backery para um objeto BackeryResponseDTO */
+        List<BackeryResponseDTO> backeriesList = repository.findAll().stream().map(BackeryResponseDTO::new).toList(); 
         return backeriesList;
     }
 }
