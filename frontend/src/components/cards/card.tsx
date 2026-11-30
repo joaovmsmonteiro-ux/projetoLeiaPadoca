@@ -1,4 +1,4 @@
-import ./card.css;
+import './card.css';
 
 interface CardProps {
     price: number;
@@ -10,7 +10,7 @@ interface CardProps {
 export function Card({ price, title, image }: CardProps) {
     return (
         <section className="card_image">
-        <img/>
+        <img src={image} alt={title} />
         <h2>Nome do prato</h2>
         <p><b>Valor:</b> R$ 19,90</p>
         <p>Descrição do prato</p>
