@@ -1,19 +1,21 @@
 package com.example.cardapio_leia_padoca.controller;
 
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
 import com.example.cardapio_leia_padoca.backery.Backery;
 import com.example.cardapio_leia_padoca.backery.BackeryRepository;
 import com.example.cardapio_leia_padoca.backery.BackeryRequestDTO;
 import com.example.cardapio_leia_padoca.backery.BackeryResponseDTO;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-
-import java.util.List;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 
 
 @RestController 
@@ -61,6 +63,15 @@ public class BackeryController {
     }
     
     @CrossOrigin(origins = "*", allowedHeaders = "*") /* Permite que o frontend acesse o backend */
+
+    @DeleteMapping("/{id}")/* Metodo para deletar os itens do cardápio da padaria */
+
+    public void deleteBackery(@PathVariable Long id) {
+        /* @PathVariable --> Anotação do Spring que mapeia uma variável de caminho da URL para um parâmetro do método. */
+        repository.deleteById(id);
+        return;
+    }
+
     /* Esse metodo é chamado quando o endpoint /backery é acessado */
     @GetMapping 
     /* FoodResponseDTO --> Classe Record que representa a resposta da API para o cliente. */  

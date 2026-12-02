@@ -1,0 +1,29 @@
+body {
+  background-color: #fdf3e1;
+}
+
+#root {
+  border-inline: none;
+  align-items: center;
+}
+
+.caixa_1_CABECALHO h1, .card_image h2, .card_image p {
+    color: #1a1a1a;
+}
+
+.caixa_1_CABECALHO {
+  width: 100%;
+}
+
+.grid_1_CABECALHO {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  padding: 24px;
+}
+
+.card_image {
+  background-color: #fff;
+  padding-bottom: 16px;
+}
